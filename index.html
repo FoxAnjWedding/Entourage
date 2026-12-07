@@ -236,8 +236,10 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Time
 
   <div class="image-scroll-container">
     <img src="Page_1.jpeg" alt="Wedding Invitation - Page 1" class="invitation-page">
+    <!-- Temporarily hidden:
     <img src="page_2.jpg" alt="Wedding Entourage - Page 2" class="invitation-page">
     <img src="page_3.jpg" alt="Wedding Entourage - Page 3" class="invitation-page">
+    -->
     <img src="page_4.jpg" alt="Wedding Details - Page 4" class="invitation-page">
   </div>
 
@@ -247,9 +249,6 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Time
 </div>
 
 <script>
-// Set to true to temporarily pause opening the invitation/entourage pages on scroll tap
-const PAUSE_SCROLL_OPEN = true;
-
 // Gyroscope handling for mobile devices
 let gyroX = 0;
 function handleOrientation(e) {
@@ -413,11 +412,6 @@ function createPetalBurst() {
 }
 
 function openEnvelope() {
-  if (PAUSE_SCROLL_OPEN) {
-    createPetalBurst();
-    return;
-  }
-
   const wrapper = document.getElementById("envelopeWrapper");
   const screen = document.getElementById("envelope-screen");
   const app = document.getElementById("invitation-app");

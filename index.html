@@ -247,6 +247,9 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Time
 </div>
 
 <script>
+// Set to true to temporarily pause opening the invitation/entourage pages on scroll tap
+const PAUSE_SCROLL_OPEN = true;
+
 // Gyroscope handling for mobile devices
 let gyroX = 0;
 function handleOrientation(e) {
@@ -410,6 +413,11 @@ function createPetalBurst() {
 }
 
 function openEnvelope() {
+  if (PAUSE_SCROLL_OPEN) {
+    createPetalBurst();
+    return;
+  }
+
   const wrapper = document.getElementById("envelopeWrapper");
   const screen = document.getElementById("envelope-screen");
   const app = document.getElementById("invitation-app");
